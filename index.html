@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indulta | AI-Powered Legal Access for All</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --teal: #1a535c;
+            --teal-light: #2a6f7a;
+            --coral: #e07a5f;
+            --coral-dark: #c9684f;
+            --cream: #faf7f2;
+            --cream-dark: #f0ebe3;
+            --sage: #81b29a;
+            --sage-light: #a8d5ba;
+            --charcoal: #2d3436;
+            --charcoal-light: #4a4e50;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--charcoal);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Noise texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            transition: all 0.4s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(250, 247, 242, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 40px rgba(26, 83, 92, 0.08);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--teal);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--coral);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: rotate(-3deg);
+        }
+
+        .logo-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--charcoal);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--coral);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--teal);
+            color: white !important;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            transition: all 0.3s ease !important;
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--teal-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(26, 83, 92, 0.25);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 4rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 70%;
+            height: 140%;
+            background: linear-gradient(135deg, var(--sage-light) 0%, var(--sage) 100%);
+            border-radius: 0 0 0 40%;
+            opacity: 0.15;
+            transform: rotate(-5deg);
+        }
+
+        .hero-content {
+            max-width: 650px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--teal);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.8s ease 0.2s forwards;
+        }
+
+        .hero-tag::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--coral);
+            border-radius: 50%;
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 6vw, 4.5rem);
+            color: var(--charcoal);
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.8s ease 0.4s forwards;
+        }
+
+        .hero h1 span {
+            color: var(--coral);
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--charcoal-light);
+            margin-bottom: 2.5rem;
+            max-width: 520px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.8s ease 0.6s forwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.8s ease 0.8s forwards;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--coral);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--coral-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(224, 122, 95, 0.35);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--teal);
+            border: 2px solid var(--teal);
+        }
+
+        .btn-secondary:hover {
+            background: var(--teal);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Floating Justice Scale */
+        .hero-visual {
+            position: absolute;
+            right: 8%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 45%;
+            max-width: 550px;
+            aspect-ratio: 1;
+        }
+
+        .scale-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+
+        .scale-beam {
+            position: absolute;
+            top: 30%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 8px;
+            background: linear-gradient(90deg, var(--teal) 0%, var(--teal-light) 100%);
+            border-radius: 4px;
+            animation: tilt 4s ease-in-out infinite;
+        }
+
+        @keyframes tilt {
+            0%, 100% { transform: translateX(-50%) rotate(-3deg); }
+            50% { transform: translateX(-50%) rotate(3deg); }
+        }
+
+        .scale-pillar {
+            position: absolute;
+            top: 28%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 45%;
+            background: linear-gradient(180deg, var(--teal) 0%, var(--teal-light) 100%);
+            border-radius: 6px;
+        }
+
+        .scale-base {
+            position: absolute;
+            bottom: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 35%;
+            height: 16px;
+            background: var(--teal);
+            border-radius: 8px;
+        }
+
+        .scale-pan {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+
+        .scale-pan-left {
+            top: 32%;
+            left: 8%;
+            background: linear-gradient(135deg, var(--coral) 0%, var(--coral-dark) 100%);
+            box-shadow: 0 15px 40px rgba(224, 122, 95, 0.4);
+            animation: panLeft 4s ease-in-out infinite;
+        }
+
+        .scale-pan-right {
+            top: 32%;
+            right: 8%;
+            background: linear-gradient(135deg, var(--sage) 0%, var(--sage-light) 100%);
+            box-shadow: 0 15px 40px rgba(129, 178, 154, 0.4);
+            animation: panRight 4s ease-in-out infinite;
+        }
+
+        @keyframes panLeft {
+            0%, 100% { transform: translateY(10px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes panRight {
+            0%, 100% { transform: translateY(-10px); }
+            50% { transform: translateY(10px); }
+        }
+
+        .scale-chain {
+            position: absolute;
+            width: 2px;
+            height: 40px;
+            background: var(--teal);
+        }
+
+        .chain-left {
+            top: 33%;
+            left: calc(8% + 49px);
+            transform: translateX(-50%);
+            animation: chainLeft 4s ease-in-out infinite;
+        }
+
+        .chain-right {
+            top: 33%;
+            right: calc(8% + 49px);
+            transform: translateX(50%);
+            animation: chainRight 4s ease-in-out infinite;
+        }
+
+        @keyframes chainLeft {
+            0%, 100% { height: 45px; }
+            50% { height: 35px; }
+        }
+
+        @keyframes chainRight {
+            0%, 100% { height: 35px; }
+            50% { height: 45px; }
+        }
+
+        /* Orbiting elements */
+        .orbit-element {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.6;
+        }
+
+        .orbit-1 {
+            width: 20px;
+            height: 20px;
+            background: var(--coral);
+            top: 15%;
+            right: 20%;
+            animation: orbit1 8s linear infinite;
+        }
+
+        .orbit-2 {
+            width: 14px;
+            height: 14px;
+            background: var(--sage);
+            bottom: 25%;
+            left: 15%;
+            animation: orbit2 10s linear infinite;
+        }
+
+        .orbit-3 {
+            width: 10px;
+            height: 10px;
+            background: var(--teal);
+            top: 60%;
+            right: 10%;
+            animation: orbit3 12s linear infinite;
+        }
+
+        @keyframes orbit1 {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+
+        @keyframes orbit2 {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -20px) scale(1.2); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+
+        @keyframes orbit3 {
+            0% { transform: translate(0, 0); }
+            33% { transform: translate(-20px, 15px); }
+            66% { transform: translate(10px, -10px); }
+            100% { transform: translate(0, 0); }
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: var(--teal);
+            padding: 3rem 4rem;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            color: white;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            display: block;
+            color: var(--sage-light);
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 8rem 4rem;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 5rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: var(--cream-dark);
+            color: var(--teal);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--charcoal);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--charcoal-light);
+            font-size: 1.15rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(26, 83, 92, 0.08);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--coral) 0%, var(--sage) 100%);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 60px rgba(26, 83, 92, 0.12);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .service-card:nth-child(1) .service-icon {
+            background: linear-gradient(135deg, rgba(224, 122, 95, 0.15) 0%, rgba(224, 122, 95, 0.05) 100%);
+        }
+
+        .service-card:nth-child(2) .service-icon {
+            background: linear-gradient(135deg, rgba(129, 178, 154, 0.2) 0%, rgba(129, 178, 154, 0.05) 100%);
+        }
+
+        .service-card:nth-child(3) .service-icon {
+            background: linear-gradient(135deg, rgba(26, 83, 92, 0.15) 0%, rgba(26, 83, 92, 0.05) 100%);
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--charcoal);
+        }
+
+        .service-card p {
+            color: var(--charcoal-light);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* Mission Section */
+        .mission {
+            padding: 8rem 4rem;
+            background: var(--cream-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mission::before {
+            content: '"';
+            position: absolute;
+            top: 5%;
+            left: 5%;
+            font-family: 'Playfair Display', serif;
+            font-size: 25rem;
+            color: var(--teal);
+            opacity: 0.03;
+            line-height: 1;
+        }
+
+        .mission-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .mission h2 {
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            color: var(--charcoal);
+            font-weight: 500;
+            line-height: 1.5;
+            margin-bottom: 3rem;
+        }
+
+        .mission h2 em {
+            color: var(--coral);
+            font-style: italic;
+        }
+
+        .founder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .founder-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--teal) 0%, var(--sage) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: white;
+            font-weight: 600;
+        }
+
+        .founder-info {
+            text-align: left;
+        }
+
+        .founder-name {
+            font-weight: 600;
+            color: var(--charcoal);
+        }
+
+        .founder-title {
+            font-size: 0.9rem;
+            color: var(--charcoal-light);
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 8rem 4rem;
+        }
+
+        .steps-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .steps-line {
+            position: absolute;
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: calc(100% - 120px);
+            background: linear-gradient(180deg, var(--coral) 0%, var(--sage) 50%, var(--teal) 100%);
+        }
+
+        .step {
+            display: grid;
+            grid-template-columns: 1fr 80px 1fr;
+            gap: 2rem;
+            margin-bottom: 4rem;
+            align-items: center;
+        }
+
+        .step:nth-child(even) .step-content {
+            grid-column: 3;
+            text-align: left;
+        }
+
+        .step:nth-child(even) .step-visual {
+            grid-column: 1;
+            grid-row: 1;
+        }
+
+        .step-number {
+            grid-column: 2;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid var(--coral);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--coral);
+            position: relative;
+            z-index: 2;
+        }
+
+        .step:nth-child(2) .step-number {
+            border-color: var(--sage);
+            color: var(--sage);
+        }
+
+        .step:nth-child(3) .step-number {
+            border-color: var(--teal);
+            color: var(--teal);
+        }
+
+        .step-content {
+            text-align: right;
+        }
+
+        .step-content h3 {
+            font-size: 1.5rem;
+            color: var(--charcoal);
+            margin-bottom: 0.75rem;
+        }
+
+        .step-content p {
+            color: var(--charcoal-light);
+            line-height: 1.7;
+        }
+
+        .step-visual {
+            width: 100%;
+            aspect-ratio: 16/10;
+            background: linear-gradient(135deg, var(--cream-dark) 0%, white 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            border: 1px solid rgba(26, 83, 92, 0.08);
+        }
+
+        /* Education Section */
+        .education {
+            padding: 8rem 4rem;
+            background: var(--teal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .education::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 60%;
+            height: 200%;
+            background: var(--teal-light);
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+
+        .education-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .education-text h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .education-text h2 span {
+            color: var(--sage-light);
+        }
+
+        .education-text p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.15rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .education-features {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .edu-feature {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: white;
+        }
+
+        .edu-feature-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .education-visual {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .edu-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .edu-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .edu-card:nth-child(2) {
+            transform: translateY(2rem);
+        }
+
+        .edu-card:nth-child(3) {
+            transform: translateY(-1rem);
+        }
+
+        .edu-card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .edu-card h4 {
+            color: white;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 8rem 4rem;
+            background: var(--cream);
+        }
+
+        .testimonials-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            position: relative;
+            border: 1px solid rgba(26, 83, 92, 0.08);
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            color: var(--coral);
+            opacity: 0.2;
+            position: absolute;
+            top: 1rem;
+            left: 1.5rem;
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--charcoal);
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--sage) 0%, var(--teal) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            color: white;
+            font-weight: 600;
+        }
+
+        .author-name {
+            font-weight: 600;
+            color: var(--charcoal);
+        }
+
+        .author-location {
+            font-size: 0.85rem;
+            color: var(--charcoal-light);
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 8rem 4rem;
+            background: linear-gradient(135deg, var(--cream-dark) 0%, var(--cream) 100%);
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--charcoal);
+            margin-bottom: 1.5rem;
+        }
+
+        .cta p {
+            font-size: 1.2rem;
+            color: var(--charcoal-light);
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            color: white;
+            padding: 5rem 4rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            margin-bottom: 4rem;
+        }
+
+        .footer-brand .logo {
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--coral);
+            transform: translateY(-3px);
+        }
+
+        .footer-column h4 {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-column a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: var(--coral);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-visual {
+                display: none;
+            }
+
+            .hero-content {
+                max-width: 100%;
+            }
+
+            .services-grid,
+            .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .education-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .steps-line {
+                display: none;
+            }
+
+            .step {
+                grid-template-columns: 80px 1fr;
+            }
+
+            .step-content,
+            .step:nth-child(even) .step-content {
+                grid-column: 2;
+                text-align: left;
+            }
+
+            .step-visual,
+            .step:nth-child(even) .step-visual {
+                display: none;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero,
+            .services,
+            .mission,
+            .how-it-works,
+            .education,
+            .testimonials,
+            .cta {
+                padding: 4rem 1.5rem;
+            }
+
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+                padding: 2rem 1.5rem;
+            }
+
+            .services-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .education-visual {
+                grid-template-columns: 1fr;
+            }
+
+            .edu-card:nth-child(2),
+            .edu-card:nth-child(3) {
+                transform: none;
+            }
+
+            footer {
+                padding: 3rem 1.5rem 1.5rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#" class="logo">
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </div>
+            Indulta
+        </a>
+        <div class="nav-links">
+            <a href="#services">Services</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#education">Learn AI</a>
+            <a href="#contact" class="nav-cta">Get Help</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-tag">Empowering Justice Through Technology</div>
+            <h1>Legal Help Made <span>Accessible</span> With AI</h1>
+            <p>We harness the power of artificial intelligence to provide legal assistance and education to underserved communities. Everyone deserves access to justice.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">
+                    Get Free Consultation
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+                <a href="#education" class="btn btn-secondary">Learn About AI</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="scale-container">
+                <div class="scale-pillar"></div>
+                <div class="scale-beam"></div>
+                <div class="scale-base"></div>
+                <div class="chain-left scale-chain"></div>
+                <div class="chain-right scale-chain"></div>
+                <div class="scale-pan scale-pan-left">⚖️</div>
+                <div class="scale-pan scale-pan-right">🤖</div>
+                <div class="orbit-element orbit-1"></div>
+                <div class="orbit-element orbit-2"></div>
+                <div class="orbit-element orbit-3"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <span class="stat-number">5,000+</span>
+            <div class="stat-label">People Helped</div>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">150+</span>
+            <div class="stat-label">Community Workshops</div>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">98%</span>
+            <div class="stat-label">Satisfaction Rate</div>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">24/7</span>
+            <div class="stat-label">AI Assistance</div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-header">
+            <span class="section-tag">Our Services</span>
+            <h2>AI-Powered Legal Support</h2>
+            <p>Combining cutting-edge technology with human expertise to make legal help accessible to everyone</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">📄</div>
+                <h3>Document Analysis</h3>
+                <p>Our AI reviews contracts, leases, and legal documents, highlighting key terms and potential issues in plain language you can understand.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💬</div>
+                <h3>Legal Q&A Assistant</h3>
+                <p>Get instant answers to common legal questions. Our AI chatbot provides guidance on rights, procedures, and next steps 24/7.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📝</div>
+                <h3>Form Assistance</h3>
+                <p>Navigate complex legal forms with AI-guided help. We walk you through each section, ensuring accurate and complete submissions.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission">
+        <div class="mission-content">
+            <h2>We believe that <em>access to justice</em> shouldn't depend on your zip code or bank account. Technology can bridge the gap between legal expertise and those who need it most.</h2>
+            <div class="founder">
+                <div class="founder-avatar">I</div>
+                <div class="founder-info">
+                    <div class="founder-name">Indulta Foundation</div>
+                    <div class="founder-title">Justice for All Initiative</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="section-header">
+            <span class="section-tag">How It Works</span>
+            <h2>Simple Steps to Get Help</h2>
+            <p>Getting legal assistance has never been easier</p>
+        </div>
+        <div class="steps-container">
+            <div class="steps-line"></div>
+            <div class="step">
+                <div class="step-content">
+                    <h3>Share Your Situation</h3>
+                    <p>Tell us about your legal question or upload a document. Our AI securely processes your information to understand your needs.</p>
+                </div>
+                <div class="step-number">1</div>
+                <div class="step-visual">🔐</div>
+            </div>
+            <div class="step">
+                <div class="step-visual">⚡</div>
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>AI Analysis</h3>
+                    <p>Our advanced AI reviews your case, identifies key issues, and prepares clear explanations and actionable recommendations.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-content">
+                    <h3>Get Guidance</h3>
+                    <p>Receive personalized guidance in plain language. For complex matters, we connect you with pro bono attorneys in your area.</p>
+                </div>
+                <div class="step-number">3</div>
+                <div class="step-visual">🎯</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="education" id="education">
+        <div class="education-content">
+            <div class="education-text">
+                <h2>Learn AI, <span>Shape Your Future</span></h2>
+                <p>We're committed to demystifying artificial intelligence for everyone. Our free workshops and resources help underserved communities understand, use, and benefit from AI technology.</p>
+                <div class="education-features">
+                    <div class="edu-feature">
+                        <div class="edu-feature-icon">🎓</div>
+                        <span>Free community workshops</span>
+                    </div>
+                    <div class="edu-feature">
+                        <div class="edu-feature-icon">🌐</div>
+                        <span>Multilingual resources</span>
+                    </div>
+                    <div class="edu-feature">
+                        <div class="edu-feature-icon">👥</div>
+                        <span>Hands-on learning</span>
+                    </div>
+                    <div class="edu-feature">
+                        <div class="edu-feature-icon">📱</div>
+                        <span>Mobile-friendly content</span>
+                    </div>
+                </div>
+            </div>
+            <div class="education-visual">
+                <div class="edu-card">
+                    <div class="edu-card-icon">🤖</div>
+                    <h4>AI Basics 101</h4>
+                </div>
+                <div class="edu-card">
+                    <div class="edu-card-icon">💼</div>
+                    <h4>AI for Job Seekers</h4>
+                </div>
+                <div class="edu-card">
+                    <div class="edu-card-icon">🏠</div>
+                    <h4>AI & Your Rights</h4>
+                </div>
+                <div class="edu-card">
+                    <div class="edu-card-icon">🛡️</div>
+                    <h4>Staying Safe Online</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="section-header">
+            <span class="section-tag">Success Stories</span>
+            <h2>Making a Real Difference</h2>
+            <p>Hear from community members we've helped</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-text">Indulta helped me understand my lease agreement and identify unfair terms. I was able to negotiate better conditions with my landlord.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">M</div>
+                    <div>
+                        <div class="author-name">Maria G.</div>
+                        <div class="author-location">Los Angeles, CA</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">The AI workshop opened my eyes to how technology can help my small business. I'm now using AI tools to serve my customers better.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">J</div>
+                    <div>
+                        <div class="author-name">James T.</div>
+                        <div class="author-location">Houston, TX</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">When I had questions about my immigration paperwork, Indulta's AI assistant helped me understand each form before my attorney meeting.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">A</div>
+                    <div>
+                        <div class="author-name">Ana L.</div>
+                        <div class="author-location">Miami, FL</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="contact">
+        <div class="cta-content">
+            <h2>Ready to Get Started?</h2>
+            <p>Whether you need legal guidance or want to learn about AI, we're here to help. All services are free for qualifying community members.</p>
+            <div class="cta-buttons">
+                <a href="mailto:help@indulta.org" class="btn btn-primary">
+                    Contact Us
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+                <a href="#education" class="btn btn-secondary">Browse Workshops</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                    </div>
+                    Indulta
+                </a>
+                <p>Empowering communities through AI-powered legal assistance and technology education. Justice and knowledge for all.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Twitter">𝕏</a>
+                    <a href="#" aria-label="LinkedIn">in</a>
+                    <a href="#" aria-label="Instagram">📷</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Indulta.org. All rights reserved.</p>
+            <p>Made with ❤️ for underserved communities</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Animate elements on scroll
+        document.querySelectorAll('.service-card, .step, .testimonial-card, .edu-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Stagger animation for grid items
+        document.querySelectorAll('.services-grid .service-card').forEach((card, i) => {
+            card.style.transitionDelay = `${i * 0.1}s`;
+        });
+
+        document.querySelectorAll('.testimonials-grid .testimonial-card').forEach((card, i) => {
+            card.style.transitionDelay = `${i * 0.1}s`;
+        });
+
+        document.querySelectorAll('.education-visual .edu-card').forEach((card, i) => {
+            card.style.transitionDelay = `${i * 0.1}s`;
+        });
+
+        // Counter animation for stats
+        const animateCounter = (el, target) => {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    clearInterval(timer);
+                    current = target;
+                }
+                if (target === 98) {
+                    el.textContent = Math.floor(current) + '%';
+                } else if (target === 24) {
+                    el.textContent = '24/7';
+                } else {
+                    el.textContent = Math.floor(current).toLocaleString() + '+';
+                }
+            }, 30);
+        };
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = entry.target.querySelectorAll('.stat-number');
+                    statNumbers.forEach(stat => {
+                        const text = stat.textContent;
+                        if (text.includes('5,000')) animateCounter(stat, 5000);
+                        else if (text.includes('150')) animateCounter(stat, 150);
+                        else if (text.includes('98')) animateCounter(stat, 98);
+                        else if (text.includes('24')) animateCounter(stat, 24);
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        statsObserver.observe(document.querySelector('.stats-bar'));
+    </script>
+</body>
+</html>
